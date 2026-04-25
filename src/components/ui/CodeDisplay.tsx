@@ -40,6 +40,9 @@ export function CodeDisplay({ code, language }: CodeDisplayProps) {
   }, [code, isTyping, speed]);
 
   const highlightedCode = displayedCode
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
     .replace(/(\/\/.*$)/gm, '<span style="color: #4a5568">$1</span>')
     .replace(/\b(const|let|var|function|class|interface|return|import|from|use|pub|fn|def|async|await|new|if|else)\b/g, '<span style="color: #ff00ff">$1</span>')
     .replace(/('.*?'|".*?")/g, '<span style="color: #00ff41">$1</span>')
@@ -79,6 +82,7 @@ const styles: Record<string, React.CSSProperties> = {
     border: '1px solid #00ff41',
     borderRadius: '8px',
     overflow: 'hidden',
+    position: 'relative',
     boxShadow: '0 0 20px rgba(0, 255, 65, 0.3), inset 0 0 30px rgba(0, 0, 0, 0.5)',
   },
   header: {

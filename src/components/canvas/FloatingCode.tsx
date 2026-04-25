@@ -36,7 +36,6 @@ export function FloatingCode({ code }: FloatingCodeProps) {
           fontSize={0.15}
           color="#00ff41"
           anchorX="left"
-          font="https://fonts.gstatic.com/s/jetbrainsmono/v18/tDbY2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKxjPVmUsaaDhw.woff2"
         >
           {line}
         </Text>
